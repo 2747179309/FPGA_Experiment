@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_full_add_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_full_add" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="49.470 ns"></ZoomStartTime>
+      <ZoomEndTime time="90.731 ns"></ZoomEndTime>
+      <Cursor1Time time="61.750 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="116"></NameColumnWidth>
+      <ValueColumnWidth column_width="116"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="5" />
+   <wvobject fp_name="/tb_full_add/Ai" type="logic">
+      <obj_property name="ElementShortName">Ai</obj_property>
+      <obj_property name="ObjectShortName">Ai</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_full_add/Bi" type="logic">
+      <obj_property name="ElementShortName">Bi</obj_property>
+      <obj_property name="ObjectShortName">Bi</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_full_add/Ci" type="logic">
+      <obj_property name="ElementShortName">Ci</obj_property>
+      <obj_property name="ObjectShortName">Ci</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_full_add/So" type="logic">
+      <obj_property name="ElementShortName">So</obj_property>
+      <obj_property name="ObjectShortName">So</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_full_add/Co" type="logic">
+      <obj_property name="ElementShortName">Co</obj_property>
+      <obj_property name="ObjectShortName">Co</obj_property>
+   </wvobject>
+</wave_config>
