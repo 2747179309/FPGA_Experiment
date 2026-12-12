@@ -1,0 +1,1 @@
+--nolog -debug "typical" "tb_inst_mem" -s "sim" 
