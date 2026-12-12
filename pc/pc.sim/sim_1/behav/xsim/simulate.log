@@ -1,0 +1,15 @@
+Time resolution is 1 ps
+pc initially reset to 0
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC+4 succeed
+PC reset to 0 again
+=== END OF TEST ===
+$finish called at time : 121 ns : File "D:/26/IC/Verilog/experiments/pc/pc.srcs/sim_1/new/tb_pc.v" Line 57
