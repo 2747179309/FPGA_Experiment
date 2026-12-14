@@ -167,22 +167,21 @@ module control(
                             jump = 1'b0;
                         end
                 endcase
-            7'b0010011://addi
+            7'b0010011://I 型算术：格式（立即数在 [31:20]）
                 begin
-                    if(instr[14:12] === 3'b0) begin
-                        if(instr[30] === 0) begin
-                            reg_write = 1'b1;
-                            alu_src = 1'b1;
-                            alu_sel = 4'b0000;
-                            imm_sel = 3'b0;
-                            mem_write = 1'b0;
-                            mem_read = 1'b0;
-                            wb_sel = 2'b0;
-                            branch = 1'b0;
-                            branch_ne = 1'b0;
-                            jump = 1'b0;
-                        end
-                    end  
+                     reg_write = 1'b1;         // 要写回
+                     alu_src   = 1'b1;         // B 口用立即数（和 R 型的唯一区别）
+                     //imm_sel保持默认 000（I型）
+                     case (instr[14:12])
+                        3'b000: alu_sel = 4'b0000;// addi
+                        3'b010: alu_sel = 4'b1000;// slti
+                        3'b011: alu_sel = 4'b1001;// sltiu
+                        3'b100: alu_sel = 4'b0100;// xori
+                        3'b110: alu_sel = 4'b0011;// ori
+                        3'b111: alu_sel = 4'b0010;// andi
+                        3'b001: alu_sel = 4'b0101;// slli
+                        3'b101: alu_sel = instr[30] ? 4'b0111 : 4'b0110;// srai : srli
+                    endcase
                 end
             7'b0000011://lw
                 begin

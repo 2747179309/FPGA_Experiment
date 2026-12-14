@@ -86,7 +86,15 @@ module tb_control;
         //11 jal x1,8
         chk(32'h008000EF, 16'h8211);
         #5;
-        
+        // I 型 9 条
+        chk(32'h00502093, 16'hE000);   // slti  x1,x0,5
+        chk(32'h00503093, 16'hE400);   // sltiu x1,x0,5
+        chk(32'h00504093, 16'hD000);   // xori  x1,x0,5
+        chk(32'h00506093, 16'hCC00);   // ori   x1,x0,5
+        chk(32'h00507093, 16'hC800);   // andi  x1,x0,5
+        chk(32'h00401093, 16'hD400);   // slli  x1,x0,4
+        chk(32'h00405093, 16'hD800);   // srli  x1,x0,4
+        chk(32'h40405093, 16'hDC00);   // srai  x1,x0,4
         $display("END OF TEST");
         $finish;
     end
