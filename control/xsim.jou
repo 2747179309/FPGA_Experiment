@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Mon Dec 14 15:19:07 2026
+# Process ID         : 12064
+# Current directory  : D:/26/IC/Verilog/experiments/control
+# Command line       : xsim.exe -nolog -mode tcl -source {xsim.dir/sim/xsim_script.tcl}
+# Log file           : 
+# Journal file       : D:/26/IC/Verilog/experiments/control\xsim.jou
+# Running On         : Abstract
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 9 185H
+# CPU Frequency      : 3072 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 22
+# Host memory        : 33945 MB
+# Swap memory        : 22548 MB
+# Total Virtual      : 56494 MB
+# Available Virtual  : 23248 MB
+#-----------------------------------------------------------
+source xsim.dir/sim/xsim_script.tcl
+run -all
