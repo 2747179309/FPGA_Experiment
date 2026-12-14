@@ -95,6 +95,7 @@ module tb_control;
         chk(32'h00401093, 16'hD400);   // slli  x1,x0,4
         chk(32'h00405093, 16'hD800);   // srli  x1,x0,4
         chk(32'h40405093, 16'hDC00);   // srai  x1,x0,4
+        chk(32'hFFF00093, 16'hC000);   // addi x1,x0,-1
         $display("END OF TEST");
         $finish;
     end
