@@ -45,15 +45,12 @@ module tb_cpu_top;
         wait(halted); //等待所有指令都跑完到ecall
         #1; //再等 1ns，让最后一个写回生效
         //检查9个寄存器
-        chk_reg(1, 5);
-        chk_reg(2, 3);
-        chk_reg(3, 8);
-        chk_reg(4, 2);
-        chk_reg(5, 32'h12345000);
-        chk_reg(6, 0);
-        chk_reg(7, 7);
-        chk_reg(8, 32'h24);
-        chk_reg(9, 0);
+        chk_reg(1, 32'd42);
+        chk_reg(2, 32'h10000);
+        chk_reg(3, 32'd42);
+        chk_reg(4, 32'd43);
+        chk_reg(5, 32'd42);
+        
         
         $display("END OF TEST");
         $finish;

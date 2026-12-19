@@ -28,6 +28,9 @@ module cpu_top(
     wire [1:0] wb_sel;
     wire branch, branch_ne, jump;
     
+    //lab8 新增内存读取/写入的数据
+    wire [31:0] mem_rdata;
+    
     // ---- TODO 1：例化 pc ----
     pc u_pc(
       .next_pc(next_pc),
@@ -80,6 +83,14 @@ module cpu_top(
         .result(alu_result),
         .zero(zero)
     );
+    //例化lab8 数据内存data_mem
+    data_mem u_data_mem(
+        .clk(clk),
+        .addr(alu_result), //字节地址（来自ALU结果）,addr/4就是内存字节下标，4个字节刚好是32位
+        .wd(rd2), //要写的数据（来自rd2）,地址是rs2
+        .we(mem_write), //写使能
+        .rdata(mem_rdata)
+    );
     
     // ---- TODO 7：三个 mux ----
     //ALU 的 B 口 mux —— 用寄存器还是立即数
@@ -93,11 +104,12 @@ module cpu_top(
     always @(*)  begin
         case(wb_sel)
             2'b00: wb_data = alu_result;
-            2'b01: wb_data = 0; //lw还没有接，先0
+            2'b01: wb_data = mem_rdata; //lw还没有接，先0
             2'b10: wb_data = pc_plus4;
             2'b11: wb_data = imm;
         endcase
     end
+    
     
     //ecall检测：指令等于0x00000073就停下
     assign halted = (instr == 32'h00000073);

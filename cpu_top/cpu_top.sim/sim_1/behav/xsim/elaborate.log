@@ -15,6 +15,7 @@ Compiling module xil_defaultlib.control
 Compiling module xil_defaultlib.imm_gen
 Compiling module xil_defaultlib.regfile
 Compiling module xil_defaultlib.alu
+Compiling module xil_defaultlib.data_mem
 Compiling module xil_defaultlib.cpu_top
 Compiling module xil_defaultlib.tb_cpu_top
 Compiling module xil_defaultlib.glbl
