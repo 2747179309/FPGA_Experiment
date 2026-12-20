@@ -44,14 +44,51 @@ module tb_cpu_top;
         @(negedge clk) rst_n = 1; //等待clk下降沿停止复位
         wait(halted); //等待所有指令都跑完到ecall
         #1; //再等 1ns，让最后一个写回生效
+        /*lab9替换
         //检查9个寄存器
         chk_reg(1, 32'd42);
         chk_reg(2, 32'h10000);
         chk_reg(3, 32'd42);
         chk_reg(4, 32'd43);
         chk_reg(5, 32'd42);
-        
-        
+        */
+        /*
+        //lab9新增
+        chk_reg(1, 32'd3);
+        chk_reg(2, 32'd5);
+        chk_reg(3, 32'd0);          // 被 blt 跳过
+        chk_reg(4, 32'd1);
+        chk_reg(5, 32'd2);
+        chk_reg(6, 32'hFFFFFFFF);
+        chk_reg(7, 32'd1);
+        chk_reg(8, 32'd0);          // 被 blt 跳过
+        chk_reg(9, 32'd11);
+        chk_reg(10, 32'd12);
+        chk_reg(11, 32'd0);         // 被 bgeu 跳过
+        chk_reg(12, 32'd76);
+        chk_reg(13, 32'h48);        // jalr 返回地址
+        chk_reg(14, 32'd0);         // 被 jalr 跳过
+        chk_reg(15, 32'd7);
+        chk_reg(16, 32'h50);        // auipc
+        chk_reg(17, 32'h54);
+        */
+        //lab10新增
+        chk_reg(1, 32'hAB);
+        chk_reg(2, 32'h10000);
+        chk_reg(3, 32'hFFFFFFAB);
+        chk_reg(4, 32'h000000AB);
+        chk_reg(5, 32'h000000AB);
+        chk_reg(6, 32'h34);
+        chk_reg(7, 32'h000034AB);
+        chk_reg(8, 32'h123);
+        chk_reg(9, 32'h123);
+        chk_reg(10, 32'h123);
+        chk_reg(11, 32'h8000);
+        chk_reg(12, 32'hFFFF8000);
+        chk_reg(13, 32'h00008000);
+        chk_reg(14, 32'hFF);
+        chk_reg(15, 32'hFFFFFFFF);
+        chk_reg(16, 32'h000000FF);
         $display("END OF TEST");
         $finish;
     end
