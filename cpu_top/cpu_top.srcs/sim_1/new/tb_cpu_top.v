@@ -73,6 +73,7 @@ module tb_cpu_top;
         chk_reg(17, 32'h54);
         */
         //lab10新增
+        /*
         chk_reg(1, 32'hAB);
         chk_reg(2, 32'h10000);
         chk_reg(3, 32'hFFFFFFAB);
@@ -89,6 +90,10 @@ module tb_cpu_top;
         chk_reg(14, 32'hFF);
         chk_reg(15, 32'hFFFFFFFF);
         chk_reg(16, 32'h000000FF);
+        */
+        //lab11 跑C语言新增
+        wait(halted); #1;
+        chk_reg(10, 32'd55);        // a0 = fib(10) = 55
         $display("END OF TEST");
         $finish;
     end
